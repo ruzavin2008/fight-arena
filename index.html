@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIGHT ARENA — Кубок чемпионов 2026</title>
+<style>
+:root{--bg:#080d16;--panel:#101a29;--panel2:#152338;--panel3:#20334c;--gold:#d7b66b;--text:#f3f5f8;--muted:#a9b5c5;--line:#34465e;--green:#91bd79;--red:#c83b45}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2b43 0%,#080d16 58%);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer} .shell{max-width:1120px;margin:auto;min-height:100vh;background:#070a10;box-shadow:0 0 70px #000b}
+header{background:linear-gradient(135deg,#111d30,#17263b 65%,#111a29);padding:22px clamp(16px,4vw,36px) 16px;border-bottom:1px solid #34465e;position:relative;overflow:hidden}header:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(to right,#fff 0 33.33%,#2456a6 33.33% 66.66%,#c83b45 66.66%)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#f1f3f5,#cbd3df);color:#17263b;display:grid;place-items:center;font-size:24px;font-weight:900;border:1px solid #fff}
+.brandname{font-weight:900;letter-spacing:1.6px;font-size:22px}.eyebrow,.muted,small{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:1.6px}
+.event{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 16px}.event h1{font-size:clamp(23px,4vw,34px);margin:3px 0}.event p{margin:0;color:var(--muted)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:#c2cbd6;font-size:13px}.meta span:before{color:var(--gold);margin-right:7px}.date:before{content:"▦"}.place:before{content:"⌖"}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#101a29;padding:10px;border-bottom:1px solid #34465e}
+nav button{border:1px solid #354a65;border-radius:9px;padding:12px 5px;background:#1a2a40;color:#e4e8ef;font-weight:750;font-size:13px}
+nav button.active{background:linear-gradient(135deg,#e1c47f,#b9974f);border-color:#e1c47f;color:#101827}
+main{padding:clamp(16px,3vw,30px)}.page-title{margin:0;font-size:27px}.intro{margin:4px 0 22px;color:var(--muted)}
+.card{background:linear-gradient(145deg,#17263b,#122033);border:1px solid #34465e;border-radius:13px;padding:17px;margin:12px 0}.card h3{margin:0 0 12px}.gold{color:var(--gold)}.pill{display:inline-block;background:#344252;color:#dce3eb;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.weight{background:linear-gradient(145deg,#1d3049,#142338);border:1px solid #405675;color:white;border-radius:9px;padding:15px 8px;font-size:22px;font-weight:850}.weight small{display:block;font-size:11px;font-weight:500;margin-top:1px}
+.group{margin:24px 0}.grouphead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.stripe{height:27px;width:4px;background:var(--gold);border-radius:8px}.grouphead h2{margin:0;font-size:23px}.agebox{background:#111e30;border:1px solid #2d4059;border-radius:12px;padding:12px;margin:10px 0}.agebox h3{margin:0 0 10px;color:var(--gold);font-size:19px}
+.back{background:none;border:0;color:var(--gold);font-weight:700;padding:0;margin:0 0 16px}.category-banner{background:#242e3a;border:1px solid #3b4858;border-radius:13px;padding:18px;margin-bottom:20px}.category-banner h2{margin:4px 0;font-size:26px}.category-banner .kg{font-size:29px;color:var(--gold);font-weight:900}
+.athlete{display:flex;align-items:center;gap:12px;background:#14243a;border:1px solid #2d4059;border-radius:10px;padding:12px 14px;margin:8px 0}.number{width:32px;height:32px;display:grid;place-items:center;border-radius:7px;background:var(--gold);color:#171b21;font-weight:900;flex:none}.athlete .club{color:var(--muted);font-size:12px}.athlete strong{display:block}
+.schedule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.schedule .card{margin:0}.time{color:var(--gold);font-weight:800;font-size:13px}
+.rule{background:#242e3a;border-radius:10px;margin:8px 0;overflow:hidden}.rule button{width:100%;text-align:left;background:none;border:0;color:white;padding:14px;font-weight:750;display:flex;justify-content:space-between}.rule p{margin:0;padding:0 14px 15px;color:#c2cbd6}
+.bracket-wrap{overflow-x:auto;padding:8px 2px 16px}
+.bracket{display:grid;grid-template-columns:minmax(210px,1fr) 28px minmax(210px,1fr) 28px minmax(190px,.9fr);align-items:stretch;gap:8px;min-width:760px;padding:8px 2px 14px}
+.round{min-width:0;display:flex;flex-direction:column;justify-content:space-around;gap:16px}
+.round h3{font-size:11px;letter-spacing:1px;color:var(--gold);margin:0 0 5px}
+.match{background:#14243a;border:1px solid #3a506d;border-radius:10px;padding:9px;position:relative;box-shadow:0 5px 16px #0003}
+.match .matchlabel{font-size:11px;color:var(--muted);margin-bottom:7px}
+.slot{display:flex;align-items:center;gap:8px;background:#20334c;border:1px solid #304762;border-radius:6px;padding:8px;margin:5px 0;color:#f4f5f7;font-size:12px;min-height:39px}
+.slot .num{color:#f0cb78;font-weight:900;min-width:18px}
+.slot.winner{outline:1px solid var(--green);background:#263f3a}
+.slot button{margin-left:auto;background:none;border:0;color:#d4deeb;font-size:14px;padding:0}
+.connector{display:flex;align-items:center;justify-content:center;color:#8b9bb1;font-size:25px}
+.finalbox{border:1px solid var(--gold);border-radius:12px;text-align:center;padding:20px 10px;background:linear-gradient(160deg,#20334c,#14243a);margin:auto 0;box-shadow:0 8px 25px #0004}
+.finalbox .cup{font-size:32px;color:var(--gold)}
+.notice{background:#302d25;border:1px solid #5b4b2d;border-radius:10px;padding:13px;color:#e5d9bd;font-size:13px;margin-top:16px}
+footer{text-align:center;background:#101a29;border-top:1px solid #34465e;padding:22px;color:var(--muted);font-size:12px}footer strong{display:block;color:var(--gold);letter-spacing:1.5px;font-size:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.event{align-items:center}}@media(max-width:520px){nav button{font-size:11px;padding:11px 2px}.schedule{grid-template-columns:1fr}.event{display:block}.event .pill{margin-top:10px}.grouphead h2{font-size:21px}}
+</style>
+</head>
+<body><div class="shell">
+<header>
+ <div class="brand"><div class="logo">★</div><div><div class="brandname">FIGHT ARENA</div><div class="eyebrow">TOURNAMENT MANAGEMENT</div></div></div>
+ <div class="event"><div><div class="eyebrow gold">ОФИЦИАЛЬНЫЙ ТУРНИР</div><h1>Кубок чемпионов 2026</h1><p>Открытый турнир по единоборствам · РОССИЯ</p></div><span class="pill">● СОРЕВНОВАНИЯ</span></div>
+ <div class="meta"><span class="date">20 декабря 2026</span><span class="place">Москва, Россия</span></div>
+</header>
+<nav id="nav">
+ <button data-page="reg" class="active">▤ Регламент</button><button data-page="lists">♟ Списки</button><button data-page="brackets">⑂ Сетки</button><button data-page="teams">⬡ Команды</button>
+</nav>
+<main id="app"></main>
+<footer><strong>FIGHT ARENA</strong>Система управления спортивными соревнованиями · DARK SPORTS EDITION · 2026</footer>
+</div>
+<script>
+const weights=["56","64","71","79","88","88+"];
+const groups=[{id:"men",name:"Мужчины",ages:[]},{id:"jun",name:"Юниоры",ages:["18–20"]},{id:"youth",name:"Юноши",ages:["12–13","14–15","16–17"]}];
+const namePool=[
+ ["Александр Семёнов","Илья Семёнов","Кирилл Пономаренко","Николай Быков","Эльнуз Ермагобетов","Эльмин Савчик","Элар Балов","Максим Орлов","Даниил Волков","Тимур Соколов","Матвей Кузнецов","Артур Морозов"],
+ ["Михаил Петров","Роман Фёдоров","Дамир Каримов","Егор Никитин","Лев Захаров","Руслан Громов","Артём Белов","Иван Крылов","Марк Егоров","Тимофей Павлов","Денис Котов","Станислав Миронов"],
+ ["Алихан Абрамов","Владислав Новиков","Даниил Макаров","Георгий Фомин","Рустам Юсупов","Павел Власов","Артём Зайцев","Матвей Гусев","Савелий Волков","Ярослав Климов","Тихон Лебедев","Данила Фролов"],
+ ["Азамат Исмаилов","Глеб Соловьёв","Марат Хасанов","Виктор Тарасов","Андрей Баранов","Богдан Комаров","Ильдар Сафин","Филипп Жуков","Семён Киселёв","Олег Виноградов","Елисей Ковалёв","Назар Гаврилов"],
+ ["Давид Мельников","Арсений Беляев","Рамиль Ганиев","Константин Романов","Тимур Ахметов","Пётр Козлов","Эмиль Григорьев","Ян Медведев","Мирон Осипов","Артём Данилов","Вадим Андреев","Захар Николаев"],
+ ["Руслан Павлов","Артём Васильев","Мирослав Филиппов","Илья Кузьмин","Алексей Блинов","Ренат Сафонов","Григорий Крылов","Борис Захаров","Тамерлан Алексеев","Сергей Комаров","Евгений Марков","Виталий Федотов"]
+];
+const cities=["Москва","Санкт-Петербург","Казань","Тула","Самара","Екатеринбург","Пермь","Воронеж"];
+const clubs=["СК Олимп","Файтер","Спартак","Титан","Атлант","Прайд","Шторм","Север"];
+// Демо-данные: спортсмены привязаны к выбранной категории; в будущем источник — единая регистрация.
+let page="reg",selection=null,winners={};
+const app=document.getElementById("app");
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.page;selection=null;render()}));
+function categoryTitle(){const g=groups.find(x=>x.id===selection.group);return `${g.name}${g.id==="youth"?" · "+selection.age+" лет":g.id==="jun"?" · 18–20 лет":""} · ${selection.weight} кг`}
+function getParticipants(){
+ const key=`${selection.group}-${selection.age}-${selection.weight}`;
+ let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
+ const pool=namePool[hash%namePool.length],offset=(hash*7)%pool.length;
+ return Array.from({length:7},(_,i)=>({n:i+1,name:pool[(offset+i)%pool.length],city:cities[(hash+i*3)%cities.length],club:clubs[(hash+i*5)%clubs.length]}));
+}
+// Жеребьёвка сохраняется отдельно для каждой возрастной и весовой категории.
+const drawCache={};
+function getSavedDraw(roster){
+ const key=`fight-arena-draw-${selection.group}-${selection.age}-${selection.weight}`;
+ if(drawCache[key]) return drawCache[key].map(n=>roster.find(p=>p.n===n)).filter(Boolean);
+ let saved=null;
+ try { saved=JSON.parse(localStorage.getItem(key)||"null"); } catch(e) {}
+ if(Array.isArray(saved) && saved.length===roster.length && saved.every(n=>roster.some(p=>p.n===n))){
+   drawCache[key]=saved;
+   return saved.map(n=>roster.find(p=>p.n===n));
+ }
+ let numbers=roster.map(p=>p.n);
+ for(let i=numbers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[numbers[i],numbers[j]]=[numbers[j],numbers[i]];}
+ if(numbers.length>2 && ((numbers[0]===1&&numbers[1]===2)||(numbers[0]===2&&numbers[1]===1))) [numbers[1],numbers[2]]=[numbers[2],numbers[1]];
+ drawCache[key]=numbers;
+ try { localStorage.setItem(key,JSON.stringify(numbers)); } catch(e) {}
+ return numbers.map(n=>roster.find(p=>p.n===n));
+}
+function choose(group,age,weight){selection={group,age,weight};winners={};render()}
+function categoryMenu(){
+ let out='<h2 class="page-title">'+(page==="lists"?"Списки участников":"Турнирные сетки")+'</h2><p class="intro">Выберите возрастную и весовую категорию</p>';
+ groups.forEach(g=>{out+=`<section class="group"><div class="grouphead"><i class="stripe"></i><h2>${g.name}</h2>${g.id==="jun"?'<span class="pill">18–20 лет</span>':""}</div>`;
+ if(g.id==="youth"){g.ages.forEach(age=>{out+=`<div class="agebox"><h3>${age} лет</h3><div class="grid">${weights.map(w=>`<button class="weight" data-pick="${g.id}|${age}|${w}">${w}<small>кг</small></button>`).join("")}</div></div>`})}
+ else out+=`<div class="grid">${weights.map(w=>`<button class="weight" data-pick="${g.id}|${g.ages[0]||"Общая категория"}|${w}">${w}<small>кг</small></button>`).join("")}</div>`;
+ out+='</section>'});return out;
+}
+function listPage(){
+ const people=getParticipants();
+ return `<button class="back" data-back>← Назад к категориям</button><div class="category-banner"><div class="eyebrow gold">ВЫБРАННАЯ КАТЕГОРИЯ</div><h2>${categoryTitle()}</h2><span class="pill">${people.length} спортсменов · демо-список</span></div><h3>Участники · номера по порядку</h3>${people.map(p=>`<div class="athlete"><div class="number">${p.n}</div><div><strong>${p.name}</strong><div class="club">${p.city} · ${p.club}</div></div></div>`).join("")}<div class="notice">В каждой категории свой отдельный демонстрационный состав. Нумерация начинается с 1 и возрастает независимо от других категорий.</div>`;
+}
+function slot(seed, athlete, id){
+ if(!athlete)return `<div class="slot"><span class="muted">Победитель предыдущего боя</span></div>`;
+ return `<div class="slot ${winners[id]===seed?"winner":""}"><span class="num">${seed}.</span><span>${athlete.name}</span><button data-win="${id}:${seed}" title="Отметить победителя">${winners[id]===seed?"✓":"○"}</button></div>`;
+}
+function bracketPage(){
+ const roster=getParticipants();
+ const draw=getSavedDraw(roster);
+ const winnerSlot=(id)=>winners[id]?slot(winners[id],roster.find(x=>x.n===winners[id]),id):`<div class="slot"><span class="muted">Победитель предыдущего боя</span></div>`;
+ return `<button class="back" data-back>← Назад к категориям</button><div class="category-banner"><div class="eyebrow gold">ТУРНИРНАЯ СЕТКА</div><h2>${categoryTitle()}</h2><span class="pill">Жеребьёвка зафиксирована · ${draw.length} участников</span></div><h3>Сетка поединков</h3><p class="muted">Пары случайно сформированы только из участников этого списка. Номер спортсмена сохраняется по списку и не меняется после жеребьёвки.</p>
+ <div class="bracket-wrap"><div class="bracket">
+ <section class="round"><h3>ПЕРВЫЙ РАУНД</h3>
+ ${[{id:"b1",a:draw[0],b:draw[1]},{id:"b2",a:draw[2],b:draw[3]},{id:"b3",a:draw[4],b:draw[5]}].map((m,i)=>`<div class="match"><div class="matchlabel">Бой ${i+1}</div>${slot(m.a.n,m.a,m.id)}${slot(m.b.n,m.b,m.id)}</div>`).join("")}
+ <div class="match"><div class="matchlabel">Свободный проход</div>${slot(draw[6].n,draw[6],"bye")}<small>Проход в следующий раунд</small></div></section>
+ <div class="connector">⟶</div>
+ <section class="round"><h3>ПОЛУФИНАЛЫ</h3>
+ <div class="match"><div class="matchlabel">Полуфинал 1 · Бой 4</div>${winnerSlot("b1")}${winnerSlot("b2")}</div>
+ <div class="match"><div class="matchlabel">Полуфинал 2 · Бой 5</div>${winnerSlot("b3")}${slot(draw[6].n,draw[6],"s2")}</div></section>
+ <div class="connector">⟶</div><section class="round"><h3>ФИНАЛ</h3><div class="finalbox"><div class="cup">🏆</div><strong>Финальный поединок</strong><p class="muted">Победители полуфиналов</p>${winnerSlot("s1")}${winnerSlot("s2")}</div></section>
+ </div></div><div class="notice">Жеребьёвка перемешивает только участников категории ${categoryTitle()}. Спортсмены из других весов и возрастов не могут попасть в эту сетку. Жеребьёвка сохраняется для этой категории и не меняется при повторном открытии сайта.</div>`;
+}
+function regulation(){
+ const rules=[
+ ["1. Общие положения","Соревнования проводятся по правилам выбранной дисциплины. Все участники обязаны соблюдать регламент, требования организаторов и решения судейской коллегии."],
+ ["2. Допуск участников","К соревнованиям допускаются спортсмены, прошедшие регистрацию, медицинский осмотр, взвешивание и предоставившие необходимые документы."],
+ ["3. Экипировка","Защитная экипировка должна соответствовать требованиям выбранного вида спорта и организаторов соревнований."],
+ ["4. Проведение боёв","Поединки проходят по олимпийской системе. Победитель определяется судейской коллегией либо досрочно в соответствии с правилами дисциплины."],
+ ["5. Судейство","Решения судейской коллегии обязательны. Главный судья отвечает за организацию и соблюдение правил соревнований."],
+ ["6. Награждение","Победители и призёры награждаются медалями, дипломами и памятными призами."]
+ ];
+ return `<h2 class="page-title">Регламент соревнований</h2><p class="intro">Официальная информация для участников и представителей команд</p>
+ <div class="card"><div class="eyebrow gold">ОСНОВНАЯ ИНФОРМАЦИЯ</div><h3>Открытый турнир по единоборствам</h3><div class="schedule"><div><small>Вид спорта</small><br><strong>Единоборства</strong></div><div><small>Формат</small><br><strong>Олимпийская система</strong></div><div><small>Возраст</small><br><strong>12–35 лет</strong></div><div><small>Участники</small><br><strong>До 128 человек</strong></div></div></div>
+ <h3>Программа соревнований</h3><div class="schedule">${[["08:00–09:00","Регистрация участников","Проверка документов и допуск"],["09:00–10:00","Взвешивание","Контроль весовых категорий"],["10:00–10:30","Совещание представителей","Жеребьёвка и инструктаж"],["11:00–14:00","Предварительные бои","Отборочные поединки"],["14:00–15:00","Перерыв","Подготовка площадки"],["15:00–18:00","Полуфиналы и финалы","Решающие поединки и награждение"]].map(x=>`<div class="card"><div class="time">${x[0]}</div><strong>${x[1]}</strong><div class="muted">${x[2]}</div></div>`).join("")}</div>
+ <h3>Правила соревнований</h3>${rules.map((r,i)=>`<details class="rule" ${i===0?"open":""}><summary style="list-style:none;padding:14px;font-weight:750;cursor:pointer">${r[0]} <span style="float:right;color:var(--gold)">＋</span></summary><p>${r[1]}</p></details>`).join("")}
+ <div class="notice"><strong>Внимание участникам.</strong> Каждый спортсмен обязан прибыть на регистрацию заранее. Опоздавшие участники могут быть сняты с соревнований по решению главного судьи.</div>`;
+}
+function teams(){return `<h2 class="page-title">Команды</h2><p class="intro">Спортивные клубы и представители турнира</p>${[["Москва",24,"Сергей Иванов"],["Санкт-Петербург",18,"Андрей Смирнов"],["Казань",16,"Дмитрий Васильев"],["Тула",12,"Алексей Орлов"]].map(t=>`<div class="athlete"><div class="number">⬡</div><div><strong>СК «${t[0]}»</strong><div class="club">Представитель: ${t[2]} · ${t[1]} спортсменов</div></div></div>`).join("")}<div class="notice">Демонстрационные данные команд.</div>`}
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="reg")app.innerHTML=regulation();
+ else if(page==="teams")app.innerHTML=teams();
+ else if(!selection)app.innerHTML=categoryMenu();
+ else app.innerHTML=page==="lists"?listPage():bracketPage();
+ app.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{const [g,a,w]=b.dataset.pick.split("|");choose(g,a,w)}));
+ app.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{selection=null;render()}));
+ app.querySelectorAll("[data-win]").forEach(b=>b.addEventListener("click",()=>{const [id,n]=b.dataset.win.split(":");winners[id]=Number(n);render()}));
+}
+render();
+</script>
+</body></html>
